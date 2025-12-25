@@ -65,7 +65,7 @@ import (
 	"wazoapi/restapi/operations/wizard"
 )
 
-//go:generate swagger generate server --target ../../wazoapi --name Wazoapi --spec ../wazo-confd-fixed-v12.json --principal interface{}
+//go:generate swagger generate server --target ../../wazoapi --name Wazoapi --spec ../wazo-confd.json --principal interface{}
 
 func configureFlags(api *operations.WazoapiAPI) {
 	// api.CommandLineOptionsGroups = []swag.CommandLineOptionsGroup{ ... }

@@ -48,7 +48,7 @@ func (o *ListFuncKeyTemplateURL) Build() (*url.URL, error) {
 
 	_basePath := o._basePath
 	if _basePath == "" {
-		_basePath = "/1.1"
+		_basePath = "/api/confd"
 	}
 	_result.Path = golangswaggerpaths.Join(_basePath, _path)
 

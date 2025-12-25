@@ -27,7 +27,7 @@
 //	Schemes:
 //	  http
 //	Host: localhost
-//	BasePath: /1.1
+//	BasePath: /api/confd
 //	Version: 1.1
 //	License: GPL v3 http://www.gnu.org/licenses/gpl.txt
 //	Contact: Wazo Dev Team<dev@wazo.community> https://wazo-platform.org/

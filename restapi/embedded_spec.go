@@ -47,7 +47,7 @@ func init() {
       "url": "https://wazo-platform.org/images/logo-black.svg"
     }
   },
-  "basePath": "/1.1",
+  "basePath": "/api/confd",
   "paths": {
     "/access_features": {
       "get": {
@@ -21323,7 +21323,7 @@ func init() {
       "url": "https://wazo-platform.org/images/logo-black.svg"
     }
   },
-  "basePath": "/1.1",
+  "basePath": "/api/confd",
   "paths": {
     "/access_features": {
       "get": {

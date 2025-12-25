@@ -72,7 +72,7 @@ const (
 	DefaultHost string = "localhost"
 	// DefaultBasePath is the default BasePath
 	// found in Meta (info) section of spec file
-	DefaultBasePath string = "/1.1"
+	DefaultBasePath string = "/api/confd"
 )
 
 // DefaultSchemes are the default schemes found in Meta (info) section of spec file

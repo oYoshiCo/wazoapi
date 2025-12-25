@@ -77,23 +77,7 @@ func (m *EndpointSIP) Validate(formats strfmt.Registry) error {
 		res = append(res, err)
 	}
 
-	if err := m.validateAuthSectionOptions(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateEndpointSectionOptions(formats); err != nil {
-		res = append(res, err)
-	}
-
 	if err := m.validateIdentifySectionOptions(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateOutboundAuthSectionOptions(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateRegistrationOutboundAuthSectionOptions(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -134,44 +118,6 @@ func (m *EndpointSIP) validateAorSectionOptions(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *EndpointSIP) validateAuthSectionOptions(formats strfmt.Registry) error {
-	if swag.IsZero(m.AuthSectionOptions) { // not required
-		return nil
-	}
-
-	for i := 0; i < len(m.AuthSectionOptions); i++ {
-
-		if err := m.AuthSectionOptions[i].Validate(formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("auth_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
-func (m *EndpointSIP) validateEndpointSectionOptions(formats strfmt.Registry) error {
-	if swag.IsZero(m.EndpointSectionOptions) { // not required
-		return nil
-	}
-
-	for i := 0; i < len(m.EndpointSectionOptions); i++ {
-
-		if err := m.EndpointSectionOptions[i].Validate(formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("endpoint_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
 func (m *EndpointSIP) validateIdentifySectionOptions(formats strfmt.Registry) error {
 	if swag.IsZero(m.IdentifySectionOptions) { // not required
 		return nil
@@ -182,44 +128,6 @@ func (m *EndpointSIP) validateIdentifySectionOptions(formats strfmt.Registry) er
 		if err := m.IdentifySectionOptions[i].Validate(formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
 				return ve.ValidateName("identify_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
-func (m *EndpointSIP) validateOutboundAuthSectionOptions(formats strfmt.Registry) error {
-	if swag.IsZero(m.OutboundAuthSectionOptions) { // not required
-		return nil
-	}
-
-	for i := 0; i < len(m.OutboundAuthSectionOptions); i++ {
-
-		if err := m.OutboundAuthSectionOptions[i].Validate(formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("outbound_auth_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
-func (m *EndpointSIP) validateRegistrationOutboundAuthSectionOptions(formats strfmt.Registry) error {
-	if swag.IsZero(m.RegistrationOutboundAuthSectionOptions) { // not required
-		return nil
-	}
-
-	for i := 0; i < len(m.RegistrationOutboundAuthSectionOptions); i++ {
-
-		if err := m.RegistrationOutboundAuthSectionOptions[i].Validate(formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("registration_outbound_auth_section_options" + "." + strconv.Itoa(i))
 			}
 			return err
 		}
@@ -297,23 +205,7 @@ func (m *EndpointSIP) ContextValidate(ctx context.Context, formats strfmt.Regist
 		res = append(res, err)
 	}
 
-	if err := m.contextValidateAuthSectionOptions(ctx, formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.contextValidateEndpointSectionOptions(ctx, formats); err != nil {
-		res = append(res, err)
-	}
-
 	if err := m.contextValidateIdentifySectionOptions(ctx, formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.contextValidateOutboundAuthSectionOptions(ctx, formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.contextValidateRegistrationOutboundAuthSectionOptions(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -359,38 +251,6 @@ func (m *EndpointSIP) contextValidateAorSectionOptions(ctx context.Context, form
 	return nil
 }
 
-func (m *EndpointSIP) contextValidateAuthSectionOptions(ctx context.Context, formats strfmt.Registry) error {
-
-	for i := 0; i < len(m.AuthSectionOptions); i++ {
-
-		if err := m.AuthSectionOptions[i].ContextValidate(ctx, formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("auth_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
-func (m *EndpointSIP) contextValidateEndpointSectionOptions(ctx context.Context, formats strfmt.Registry) error {
-
-	for i := 0; i < len(m.EndpointSectionOptions); i++ {
-
-		if err := m.EndpointSectionOptions[i].ContextValidate(ctx, formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("endpoint_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
 func (m *EndpointSIP) contextValidateIdentifySectionOptions(ctx context.Context, formats strfmt.Registry) error {
 
 	for i := 0; i < len(m.IdentifySectionOptions); i++ {
@@ -398,38 +258,6 @@ func (m *EndpointSIP) contextValidateIdentifySectionOptions(ctx context.Context,
 		if err := m.IdentifySectionOptions[i].ContextValidate(ctx, formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
 				return ve.ValidateName("identify_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
-func (m *EndpointSIP) contextValidateOutboundAuthSectionOptions(ctx context.Context, formats strfmt.Registry) error {
-
-	for i := 0; i < len(m.OutboundAuthSectionOptions); i++ {
-
-		if err := m.OutboundAuthSectionOptions[i].ContextValidate(ctx, formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("outbound_auth_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
-func (m *EndpointSIP) contextValidateRegistrationOutboundAuthSectionOptions(ctx context.Context, formats strfmt.Registry) error {
-
-	for i := 0; i < len(m.RegistrationOutboundAuthSectionOptions); i++ {
-
-		if err := m.RegistrationOutboundAuthSectionOptions[i].ContextValidate(ctx, formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("registration_outbound_auth_section_options" + "." + strconv.Itoa(i))
 			}
 			return err
 		}
