@@ -15,7 +15,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/validate"
 
-	"wazoapi/models"
+	"github.com/oYoshiCo/wazoapi/models"
 )
 
 // NewUpdateUserFallbackParams creates a new UpdateUserFallbackParams object

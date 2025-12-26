@@ -12,7 +12,7 @@ import (
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/strfmt"
 
-	"wazoapi/models"
+	"github.com/oYoshiCo/wazoapi/models"
 )
 
 // CreateSkillRuleReader is a Reader for the CreateSkillRule structure.

@@ -10,7 +10,7 @@ import (
 
 	"github.com/go-openapi/runtime"
 
-	"wazoapi/models"
+	"github.com/oYoshiCo/wazoapi/models"
 )
 
 // AssociateUserLineNoContentCode is the HTTP code returned for type AssociateUserLineNoContent

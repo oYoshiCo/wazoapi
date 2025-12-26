@@ -10,7 +10,7 @@ import (
 
 	"github.com/go-openapi/runtime"
 
-	"wazoapi/models"
+	"github.com/oYoshiCo/wazoapi/models"
 )
 
 // ListEndpointsSccpOKCode is the HTTP code returned for type ListEndpointsSccpOK

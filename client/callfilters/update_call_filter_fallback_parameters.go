@@ -16,7 +16,7 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag"
 
-	"wazoapi/models"
+	"github.com/oYoshiCo/wazoapi/models"
 )
 
 // NewUpdateCallFilterFallbackParams creates a new UpdateCallFilterFallbackParams object,

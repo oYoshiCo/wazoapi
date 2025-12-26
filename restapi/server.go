@@ -25,7 +25,7 @@ import (
 	flags "github.com/jessevdk/go-flags"
 	"golang.org/x/net/netutil"
 
-	"wazoapi/restapi/operations"
+	"github.com/oYoshiCo/wazoapi/restapi/operations"
 )
 
 const (

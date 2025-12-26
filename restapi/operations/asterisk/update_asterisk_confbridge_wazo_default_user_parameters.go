@@ -15,7 +15,7 @@ import (
 	"github.com/go-openapi/runtime/middleware"
 	"github.com/go-openapi/validate"
 
-	"wazoapi/models"
+	"github.com/oYoshiCo/wazoapi/models"
 )
 
 // NewUpdateAsteriskConfbridgeWazoDefaultUserParams creates a new UpdateAsteriskConfbridgeWazoDefaultUserParams object

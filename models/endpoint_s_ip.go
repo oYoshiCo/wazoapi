@@ -73,15 +73,7 @@ type EndpointSIP struct {
 func (m *EndpointSIP) Validate(formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.validateAorSectionOptions(formats); err != nil {
-		res = append(res, err)
-	}
-
 	if err := m.validateIdentifySectionOptions(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateRegistrationSectionOptions(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -99,25 +91,6 @@ func (m *EndpointSIP) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *EndpointSIP) validateAorSectionOptions(formats strfmt.Registry) error {
-	if swag.IsZero(m.AorSectionOptions) { // not required
-		return nil
-	}
-
-	for i := 0; i < len(m.AorSectionOptions); i++ {
-
-		if err := m.AorSectionOptions[i].Validate(formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("aor_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
 func (m *EndpointSIP) validateIdentifySectionOptions(formats strfmt.Registry) error {
 	if swag.IsZero(m.IdentifySectionOptions) { // not required
 		return nil
@@ -128,25 +101,6 @@ func (m *EndpointSIP) validateIdentifySectionOptions(formats strfmt.Registry) er
 		if err := m.IdentifySectionOptions[i].Validate(formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
 				return ve.ValidateName("identify_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
-func (m *EndpointSIP) validateRegistrationSectionOptions(formats strfmt.Registry) error {
-	if swag.IsZero(m.RegistrationSectionOptions) { // not required
-		return nil
-	}
-
-	for i := 0; i < len(m.RegistrationSectionOptions); i++ {
-
-		if err := m.RegistrationSectionOptions[i].Validate(formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("registration_section_options" + "." + strconv.Itoa(i))
 			}
 			return err
 		}
@@ -201,15 +155,7 @@ func (m *EndpointSIP) validateTransport(formats strfmt.Registry) error {
 func (m *EndpointSIP) ContextValidate(ctx context.Context, formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.contextValidateAorSectionOptions(ctx, formats); err != nil {
-		res = append(res, err)
-	}
-
 	if err := m.contextValidateIdentifySectionOptions(ctx, formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.contextValidateRegistrationSectionOptions(ctx, formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -235,22 +181,6 @@ func (m *EndpointSIP) ContextValidate(ctx context.Context, formats strfmt.Regist
 	return nil
 }
 
-func (m *EndpointSIP) contextValidateAorSectionOptions(ctx context.Context, formats strfmt.Registry) error {
-
-	for i := 0; i < len(m.AorSectionOptions); i++ {
-
-		if err := m.AorSectionOptions[i].ContextValidate(ctx, formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("aor_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
 func (m *EndpointSIP) contextValidateIdentifySectionOptions(ctx context.Context, formats strfmt.Registry) error {
 
 	for i := 0; i < len(m.IdentifySectionOptions); i++ {
@@ -258,22 +188,6 @@ func (m *EndpointSIP) contextValidateIdentifySectionOptions(ctx context.Context,
 		if err := m.IdentifySectionOptions[i].ContextValidate(ctx, formats); err != nil {
 			if ve, ok := err.(*errors.Validation); ok {
 				return ve.ValidateName("identify_section_options" + "." + strconv.Itoa(i))
-			}
-			return err
-		}
-
-	}
-
-	return nil
-}
-
-func (m *EndpointSIP) contextValidateRegistrationSectionOptions(ctx context.Context, formats strfmt.Registry) error {
-
-	for i := 0; i < len(m.RegistrationSectionOptions); i++ {
-
-		if err := m.RegistrationSectionOptions[i].ContextValidate(ctx, formats); err != nil {
-			if ve, ok := err.(*errors.Validation); ok {
-				return ve.ValidateName("registration_section_options" + "." + strconv.Itoa(i))
 			}
 			return err
 		}

@@ -1,4 +1,4 @@
-module wazoapi
+module github.com/oYoshiCo/wazoapi
 
 go 1.25.0
 

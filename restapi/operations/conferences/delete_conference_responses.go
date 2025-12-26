@@ -10,7 +10,7 @@ import (
 
 	"github.com/go-openapi/runtime"
 
-	"wazoapi/models"
+	"github.com/oYoshiCo/wazoapi/models"
 )
 
 // DeleteConferenceNoContentCode is the HTTP code returned for type DeleteConferenceNoContent

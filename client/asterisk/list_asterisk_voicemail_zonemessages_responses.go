@@ -12,7 +12,7 @@ import (
 	"github.com/go-openapi/runtime"
 	"github.com/go-openapi/strfmt"
 
-	"wazoapi/models"
+	"github.com/oYoshiCo/wazoapi/models"
 )
 
 // ListAsteriskVoicemailZonemessagesReader is a Reader for the ListAsteriskVoicemailZonemessages structure.
